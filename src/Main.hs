@@ -1,22 +1,39 @@
 module Main where
 
-data Object = Str String | Int Int
-data Function = Func Object Object
-data Space = Obj Object | Fn Function
-data Interval =  I Space Space
+data Object = Object [Int] deriving (Show)
+data Function = Func Object Object deriving (Show)
+data Space =
+    Obj Object 
+    | Fn Function
+    deriving (Show)
+data Interval =  I Space Space deriving (Show)
 myobject_a :: Object
-myobject_a = Str "a"
+myobject_a = Object [1,2,3,4] 
 myobject_b :: Object
-myobject_b = Str "b"
+myobject_b = Object [2,3,4,5]
 
 myfunc :: Function
 myfunc = Func myobject_a myobject_b
 
-myspace1 :: Space
-myspace1 = Fn myfunc
+myspace :: Space
+myspace = Fn myfunc
 
-myspace2 :: Space
-myspace2 = Obj myobject_a
+myobject_c :: Object
+myobject_c = Object [4,3,2,1] 
+myobject_d :: Object
+myobject_d = Object [5,4,3,2]
+
+myfunc1 :: Function
+myfunc1 = Func myobject_c myobject_d
+
+myspace1 :: Space
+myspace1 = Fn myfunc1
+
+myInterval :: Interval
+myInterval = I myspace myspace1
+
+check_object :: Object -> Object -> Bool
+check_object (Object set) (Object set1) = if length set == length set1 then True else False
 
 check_space :: Space -> Space -> Bool
 check_space (Fn _) (Fn _)  = True
@@ -24,5 +41,13 @@ check_space (Fn _) (Obj _) = False
 check_space (Obj _) (Obj _) = True
 check_space (Obj _) (Fn _) = False
 
+check_interval :: Interval -> Bool
+check_interval (I space1 space2) = check_space space1 space2 
+
 main :: IO ()
-main = print (check_space myspace1 myspace2)
+main = do
+    print (check_object myobject_a myobject_b)
+    print (check_object myobject_c myobject_d)
+    print (check_space myspace myspace1)
+    print (check_interval myInterval)
+    print myInterval
