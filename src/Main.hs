@@ -1,6 +1,6 @@
 module Main where
 
-data Object = Object [Int] deriving (Show)
+data Object = Object [Int] deriving (Show) deriving (Eq)
 data Function = Func Object Object deriving (Show)
 data Space =
     Obj Object 
@@ -43,6 +43,12 @@ check_space (Obj _) (Fn _) = False
 
 check_interval :: Interval -> Bool
 check_interval (I space1 space2) = check_space space1 space2 
+
+is_equal_none_space :: Space -> Space -> Bool
+is_equal_none_space (Obj set) (Obj set1) = if set == set1 then True else False
+is_equal_none_space (Fn _) (Fn _) = False
+is_equal_none_space (Fn _) (Obj _) = False
+is_equal_none_space (Obj _) (Fn _) = False
 
 main :: IO ()
 main = do
